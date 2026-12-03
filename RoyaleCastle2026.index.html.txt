@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090807"><meta name="description" content="Royale Castle — Exclusive Nightlife">
+<title>Royale Castle — Exclusive Nightlife</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#090807;--panel:#17120e;--panel2:#21180f;--gold:#d6ad68;--gold2:#f4dfb2;--cream:#f7f0e4;--muted:#c1b3a1;--line:#8d6b3d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:115px}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#382516 0,#17100b 35%,#080706 80%);color:var(--cream);font-family:'Cormorant Garamond',serif}button,input,textarea,select{font-family:Montserrat,Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:#090807ed;border-bottom:1px solid #8d6b3d77;backdrop-filter:blur(15px)}.top{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:600 clamp(20px,3vw,32px) Cinzel,serif;letter-spacing:3px;color:var(--gold2);display:flex;align-items:center;gap:12px}.crown{font-size:39px;text-shadow:0 0 20px #d6ad6888}.brand small{display:block;text-align:center;font:9px Montserrat,sans-serif;letter-spacing:5px;color:var(--gold);margin-top:3px}.auth{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#281d12,#100c09);color:var(--gold2);padding:11px 15px;border-radius:3px;cursor:pointer;transition:.2s}.btn:hover{background:linear-gradient(135deg,#694a22,#351b1c);transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#e0bc7d,#92602d);color:#140e08;border-color:#f6dfa8;font-weight:700}.btn.danger{border-color:#a84c4c;color:#ffbcbc}
+.user-badge{font:11px Montserrat,sans-serif;color:var(--gold2);padding:7px 11px;border:1px solid #8d6b3d88;border-radius:3px;background:#16100b}
+nav{display:flex;justify-content:center;flex-wrap:wrap;border-top:1px solid #8d6b3d33}nav a{font:11px Montserrat,sans-serif;letter-spacing:.6px;padding:12px 13px;color:#ead7b7;border-right:1px solid #8d6b3d22}nav a:hover{background:#d6ad6818;color:white}
+main{max-width:1280px;margin:auto;padding:24px 22px 60px}.hero{position:relative;min-height:570px;display:grid;place-items:center;text-align:center;overflow:hidden;border:1px solid #b48a4e99;border-radius:4px;background-image:linear-gradient(90deg,#090807bd,#09080755 50%,#090807bd),url('royale-castle-hero.jpg');background-position:center;background-size:cover;box-shadow:0 25px 75px #000b}.hero:before,.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #e3c17a55;transform:rotate(45deg);top:90px}.hero:before{left:-190px}.hero:after{right:-190px}.hero-content{position:relative;z-index:2;padding:40px 18px;max-width:800px}.eyebrow{font:11px Montserrat,sans-serif;letter-spacing:8px;color:var(--gold2)}h1{font:600 clamp(43px,8vw,88px) Cinzel,serif;letter-spacing:5px;line-height:1.08;color:var(--gold2);text-shadow:0 5px 35px #d6ad6888;margin:20px 0 8px}.tagline{font-size:clamp(22px,3vw,32px);font-style:italic;color:#f3d9a4}.hero p{font:11px Montserrat,sans-serif;letter-spacing:3px;color:#f0dfc6;margin:22px 0 28px}
+.section{margin-top:42px}.section-title{font:600 clamp(22px,3vw,30px) Cinzel,serif;letter-spacing:2px;color:var(--gold2);margin:0 0 17px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.panel,.drink-card{background:linear-gradient(145deg,#251a10,#100d0a 75%);border:1px solid #98734499;border-radius:4px;padding:21px;box-shadow:0 12px 32px #0006}.panel h2,.panel h3,.drink-card h3{font-family:Cinzel,serif;color:var(--gold2);margin:0 0 12px}.panel p{font:13px/1.7 Montserrat,sans-serif;color:var(--muted)}.gold{color:var(--gold2)}.price{font:600 24px Cinzel,serif;color:var(--gold2)}.old{text-decoration:line-through;color:#a99b8b;font:13px Montserrat,sans-serif}.muted{color:var(--muted)}.drink-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.drink-card{padding:17px}.drink-card .category{font:10px Montserrat,sans-serif;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.drink-card h3{font-size:17px;margin:7px 0}.drink-card p{font:12px/1.5 Montserrat,sans-serif;color:var(--muted);min-height:32px}.drink-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.radio-panel{display:grid;gap:14px}.radio-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.radio-controls input{width:160px;accent-color:var(--gold)}.status,.small,.notice{font:12px/1.6 Montserrat,sans-serif;color:var(--muted)}.radio-track{color:var(--gold2);font:12px Montserrat,sans-serif;margin-top:9px}.equalizer{height:26px;display:flex;gap:4px;align-items:center;margin-top:10px}.equalizer i{width:3px;height:7px;background:var(--gold);border-radius:4px;opacity:.6}.equalizer.active i{animation:eq .7s infinite alternate}.equalizer i:nth-child(2n){animation-delay:-.3s}.equalizer i:nth-child(3n){animation-delay:-.5s}@keyframes eq{to{height:25px;opacity:1}}
+.hero{animation:heroGlow 8s ease-in-out infinite alternate}@keyframes heroGlow{from{box-shadow:0 25px 75px #000b,0 0 15px #d6ad6810}to{box-shadow:0 25px 85px #000c,0 0 36px #d6ad6830}}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.gallery img{width:100%;height:205px;object-fit:cover;border:1px solid #987344;border-radius:3px;cursor:pointer;transition:.2s}.gallery img:hover{transform:scale(1.015);border-color:var(--gold2)}.empty{padding:20px;border:1px dashed #987344;color:var(--muted);font:12px Montserrat,sans-serif}
+footer{text-align:center;border-top:1px solid #8d6b3d66;padding:28px 12px;color:#c5a777;font:10px Montserrat,sans-serif;letter-spacing:2px}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#000d;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.dialog{width:min(920px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#251b11,#0b0907);border:1px solid var(--gold);padding:22px;border-radius:4px;box-shadow:0 20px 80px #000}.dialog.narrow{width:min(480px,100%)}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.dialog h2{font:600 20px Cinzel,serif;color:var(--gold2);margin:0}.close{border:0;background:none;color:var(--gold2);font-size:28px;cursor:pointer}.field{margin:11px 0}.field label{display:block;font:11px Montserrat,sans-serif;color:#e6c995;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:11px;background:#090807;color:white;border:1px solid #765d3b;border-radius:3px}.field textarea{min-height:85px;resize:vertical}.notice{display:none;padding:10px;border:1px solid var(--line);margin-top:10px}.notice.show{display:block}.admin-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.admin-tabs button{font-size:11px;padding:9px}.admin-pane{display:none}.admin-pane.active{display:block}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #8d6b3d55;padding:10px 0;font:12px Montserrat,sans-serif}.admin-row .actions{display:flex;gap:6px;flex-wrap:wrap}.admin-row button{padding:7px 9px;font-size:10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-card{border:1px solid #8d6b3d66;padding:14px;margin:12px 0;background:#120e0b}.hidden{display:none!important}
+@media(max-width:800px){.grid,.drink-grid{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}.auth{width:100%}.auth .btn{flex:1}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap}}
+@media(max-width:560px){main{padding:14px 12px 40px}.hero{min-height:440px}h1{letter-spacing:2px}.eyebrow{letter-spacing:4px}.grid,.drink-grid,.gallery,.form-grid{grid-template-columns:1fr}.gallery img{height:220px}.dialog{padding:15px}.radio-controls input{width:125px}}
+</style></head>
+<body>
+<header><div class="top"><a class="brand" href="#home"><span class="crown">♛</span><span>Royale Castle<small>EXCLUSIVE NIGHTLIFE</small></span></a><div class="auth"><span class="user-badge hidden" id="userBadge"></span><button class="btn" id="loginBtn" data-open="login">Játékos belépés</button><button class="btn primary" id="registerBtn" data-open="register">Regisztráció</button><button class="btn" id="adminLoginBtn" data-open="adminLogin">Admin belépés</button><button class="btn hidden" id="openAdminPanelBtn">Vezetői Központ</button><button class="btn" id="myMessagesBtn">Üzeneteim</button><button class="btn hidden" id="headerLogoutBtn">Kilépés</button></div></div>
+<nav><a href="#home">Főoldal</a><a href="#events">Események</a><a href="#drinks">Itallap és árak</a><a href="#radio">Royal Radio</a><a href="#performers">Táncosok</a><a href="#gallery">Galéria</a><a href="#private">Privát rendezvények</a><a href="#contact">Kapcsolat</a></nav></header>
+<main id="home">
+<section class="hero"><div class="hero-content"><div class="eyebrow">WELCOME TO THE ROYAL EXPERIENCE</div><h1>ROYALE CASTLE</h1><div class="tagline">Ahol az éjszaka luxussá válik.</div><p>EXCLUSIVE NIGHTLIFE · MUSIC · EVENTS · EXPERIENCE</p><button class="btn primary" data-open="register">Csatlakozom a klubhoz</button></div></section>
+<section class="section" id="events"><h2 class="section-title">♛ KÖVETKEZŐ ESEMÉNY</h2><div id="eventsList" class="grid"><div class="panel"><h3>ROYAL NIGHT</h3><p>Az események hamarosan betöltődnek.</p></div></div></section>
+<section class="section" id="drinks"><h2 class="section-title">♛ ITALLAP & EXKLUZÍV AJÁNLATOK</h2><div id="drinksList" class="drink-grid"><div class="empty">Az itallap betöltése…</div></div></section>
+<section class="section" id="radio"><h2 class="section-title">♛ ROYAL RADIO <span style="font:10px Montserrat;color:#ed7777">● CLUB BROADCAST</span></h2><div class="panel radio-panel"><div><h3>Élő klubrádió</h3><p>A zenét kizárólag a kijelölt adminisztrátorok vezérlik. A vendégek csak a saját hangerőszintjüket állíthatják, és mindenki hallja ugyanazt az adást (MP3 listát vagy élő streamet), ha az admin elindította.</p><div class="radio-track" id="radioTrack">Nincs adás.</div><div class="status" id="radioStatus">Kapcsolódás…</div><div class="equalizer" id="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="radio-controls"><button class="btn primary" id="enableSound">♫ Hang engedélyezése</button><label class="small">Hangerő <input id="volume" type="range" min="0" max="1" step=".05" value=".7"></label></div><div class="small">A böngészők hangindítási szabálya miatt első alkalommal a vendégnek egyszer engedélyeznie kell a hangot. Ez csak a saját böngésződ hangját engedélyezi: nem indít, nem állít meg és nem léptet zenét.</div><audio id="radioAudio" preload="none"></audio></div></section>
+<section class="section" id="performers"><h2 class="section-title">♛ GO-GO PERFORMANCES</h2><div id="performersList" class="panel"><h3>Az éjszaka látványos pillanatai</h3><p>Elegáns színpadi produkciók, táncos fellépők és prémium klubhangulat.</p></div></section>
+<section class="section" id="gallery"><h2 class="section-title">♛ GALÉRIA</h2><div id="galleryList" class="gallery"><div class="empty">A galéria képei hamarosan érkeznek.</div></div></section>
+<section class="section" id="private"><h2 class="section-title">♛ PRIVÁT RENDEZVÉNYEK</h2><div class="panel"><h3>Születésnap? Privát buli? Céges esemény?</h3><p>Kérj egyedi ajánlatot lokálbérlésre vagy saját rendezvényedre.</p><button class="btn primary" data-open="message">Ajánlatot kérek</button></div></section>
+<section class="section" id="contact"><h2 class="section-title">♛ KAPCSOLAT</h2><div class="panel"><p>A regisztrált játékosok üzenetet küldhetnek a klub vezetőségének.</p><button class="btn" data-open="message">Üzenet küldése</button></div></section>
+</main><footer>♛ ROYALE CASTLE · EXCLUSIVE NIGHTLIFE · ALL RIGHTS RESERVED ♛</footer>
+
+<div class="modal" id="login"><div class="dialog narrow"><div class="dialog-head"><h2>JÁTÉKOS BELÉPÉS</h2><button class="close" data-close>×</button></div><form id="loginForm"><div class="field"><label>E-mail</label><input id="loginEmail" type="email" required autocomplete="email"></div><div class="field"><label>Jelszó</label><input id="loginPassword" type="password" required autocomplete="current-password"></div><button class="btn primary">Belépés</button></form><div class="notice" id="loginNotice"></div></div></div>
+<div class="modal" id="register"><div class="dialog narrow"><div class="dialog-head"><h2>KLUBREGISZTRÁCIÓ</h2><button class="close" data-close>×</button></div><form id="registerForm"><div class="field"><label>Játékosnév</label><input id="regName" required maxlength="40"></div><div class="field"><label>E-mail</label><input id="regEmail" type="email" required autocomplete="email"></div><div class="field"><label>Jelszó (minimum 8 karakter)</label><input id="regPassword" type="password" minlength="8" required autocomplete="new-password"></div><button class="btn primary">Regisztráció</button></form><div class="notice" id="registerNotice"></div></div></div>
+<div class="modal" id="adminLogin"><div class="dialog narrow"><div class="dialog-head"><h2>ADMIN BELÉPÉS</h2><button class="close" data-close>×</button></div><form id="adminLoginForm"><div class="field"><label>Admin e-mail</label><input id="adminEmail" type="email" required autocomplete="email"></div><div class="field"><label>Jelszó</label><input id="adminPassword" type="password" required autocomplete="current-password"></div><button class="btn primary">Belépés az adminfelületre</button></form><div class="notice" id="adminLoginNotice"></div></div></div>
+<div class="modal" id="playerInbox"><div class="dialog"><div class="dialog-head"><h2>SAJÁT ÜZENETEIM ÉS VÁLASZOK</h2><button class="close" data-close>×</button></div><div id="playerMessages" class="small">Üzenetek betöltése…</div></div></div>
+<div class="modal" id="message"><div class="dialog narrow"><div class="dialog-head"><h2>ÜZENET A VEZETŐSÉGNEK</h2><button class="close" data-close>×</button></div><form id="messageForm"><div class="field"><label>Téma</label><select id="msgTopic"><option>Lokálbérlés</option><option>Születésnapi rendezvény</option><option>Privát buli</option><option>Céges rendezvény</option><option>Általános kérdés</option></select></div><div class="field"><label>Üzenet</label><textarea id="msgBody" maxlength="3000" required></textarea></div><button class="btn primary">Üzenet elküldése</button></form><div class="notice" id="messageNotice"></div></div></div>
+
+<div class="modal" id="adminPanel"><div class="dialog"><div class="dialog-head"><h2>♛ ROYALE CASTLE — VEZETŐI KÖZPONT</h2><div style="display:flex;align-items:center;gap:12px"><span id="adminCrown" title="Új üzenetek" style="display:none;color:#f2cf83;font-size:25px">♛ <small id="adminCrownCount" style="font:700 11px Montserrat;background:#7b2020;color:white;border-radius:20px;padding:3px 7px;vertical-align:middle">0</small></span><button class="close" data-close>×</button></div></div><p class="small">A tartalom, árak, események, képek és rádió vezérlése kizárólag a kijelölt adminisztrátoroknak érhető el.</p>
+<div class="admin-tabs"><button class="btn primary" data-tab="tabDrinks">Italok és árak</button><button class="btn" data-tab="tabEvents">Események</button><button class="btn" data-tab="tabContent">Oldalszövegek</button><button class="btn" data-tab="tabMedia">Képek</button><button class="btn" data-tab="tabRadio">Rádió / MP3</button><button class="btn" data-tab="tabMessages">Üzenetek <span id="messageTabCount"></span></button><button class="btn" id="logout">Kijelentkezés</button></div>
+<div id="tabDrinks" class="admin-pane active"><div class="admin-card"><h3>Ital hozzáadása / módosítása</h3><form id="drinkForm"><input type="hidden" id="drinkId"><div class="form-grid"><div class="field"><label>Ital neve</label><input id="drinkName" required maxlength="100"></div><div class="field"><label>Kategória</label><input id="drinkCategory" placeholder="Sör, bor, pezsgő, koktél…" required></div><div class="field"><label>Normál ár</label><input id="drinkPrice" type="number" min="0" step="1" required></div><div class="field"><label>Kedvezményes ár (nem kötelező)</label><input id="drinkSale" type="number" min="0" step="1"></div></div><div class="field"><label>Leírás</label><input id="drinkDesc" maxlength="250"></div><button class="btn primary">Mentés</button><button class="btn" type="button" id="drinkReset">Új ital</button></form></div><div id="adminDrinks"></div></div>
+<div id="tabEvents" class="admin-pane"><div class="admin-card"><h3>Esemény hozzáadása / módosítása</h3><form id="eventForm"><input type="hidden" id="eventId"><div class="form-grid"><div class="field"><label>Esemény neve</label><input id="eventName" required></div><div class="field"><label>Dátum és idő</label><input id="eventDate" type="datetime-local" required></div></div><div class="field"><label>Leírás</label><textarea id="eventDesc"></textarea></div><button class="btn primary">Esemény mentése</button><button class="btn" type="button" id="eventReset">Új esemény</button></form></div><div id="adminEvents"></div></div>
+<div id="tabContent" class="admin-pane"><div class="admin-card"><h3>Főoldali szövegek, táncosok és kapcsolat</h3><form id="contentForm"><div class="field"><label>Főcím</label><input id="contentTitle" value="ROYALE CASTLE"></div><div class="field"><label>Szlogen</label><input id="contentTagline" value="Ahol az éjszaka luxussá válik."></div><div class="field"><label>Go-Go Performances / Táncosok leírás</label><textarea id="contentPerformers"></textarea></div><div class="field"><label>Kapcsolati / lábléc szöveg</label><textarea id="contentContact"></textarea></div><button class="btn primary">Szövegek mentése</button></form></div></div>
+<div id="tabMedia" class="admin-pane"><div class="admin-card"><h3>Főoldali kép cseréje</h3><p class="small">A főoldalon most a beküldött Royale Castle klubfotó jelenik meg. A cseréhez JPG vagy PNG fájlt tölts fel (max. 10 MB).</p><div class="field"><label>JPG vagy PNG</label><input id="heroFile" type="file" accept="image/jpeg,image/png"></div><button class="btn primary" id="heroUpload">Fő kép feltöltése</button></div><div class="admin-card"><h3>Galériaképek</h3><div class="field"><label>Több JPG / PNG kép választható (max. 10 MB / kép)</label><input id="galleryFiles" type="file" accept="image/jpeg,image/png" multiple></div><button class="btn primary" id="galleryUpload">Galéria feltöltése</button><div id="adminGallery"></div></div></div>
+<div id="tabRadio" class="admin-pane"><div class="admin-card"><h3>Royal Radio — admin vezérlés</h3><div class="field"><label>Élő stream URL (opcionális, csak https://)</label><input id="streamUrl" type="url" placeholder="https://..."></div><button class="btn" id="saveStream">Stream URL mentése</button><div class="field"><label>MP3 fájl feltöltése (max. 50 MB)</label><input id="mp3File" type="file" accept=".mp3,audio/mpeg"></div><button class="btn primary" id="mp3Upload">MP3 feltöltése</button><div class="admin-row"><span>Lejátszás vezérlése</span><div class="actions"><button class="btn primary" id="play">▶ INDÍTÁS</button><button class="btn" id="pause">Ⅱ SZÜNET</button><button class="btn danger" id="stop">■ LEÁLLÍTÁS</button><button class="btn" id="next">⏭ KÖVETKEZŐ</button></div></div><div id="adminTracks"></div></div></div>
+<div id="tabMessages" class="admin-pane"><p class="small">A korona az új, még meg nem nyitott játékosüzeneteket jelzi. A beszélgetésben az adminok válaszolhatnak; a játékos a saját fiókjában látja a választ.</p><div id="adminMessages" class="small">Üzenetek betöltése…</div></div>
+<div class="notice" id="adminNotice"></div></div></div>
+<script>
+const SUPABASE_URL="https://dipnijzdgcdxglettozl.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_YObs7ltzyX6fk2W0c8Wikg_O7X7TZ7F";
+const configured=window.supabase&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL)&&SUPABASE_ANON_KEY.length>15&&SUPABASE_ANON_KEY!=="YOUR_SUPABASE_ANON_KEY";
+const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let user=null,profile=null,isAdmin=false,radioState=null,radioTracks=[],soundAllowed=false,lastAudioKey="";
+const $=id=>document.getElementById(id), audio=$("radioAudio");
+const MAX_IMAGE_BYTES=10*1024*1024, MAX_MP3_BYTES=50*1024*1024;
+function notice(id,msg,bad=false){const e=$(id);e.textContent=msg;e.style.borderColor=bad?"#a84c4c":"#8d6b3d";e.classList.add("show")}
+function clearNotice(id){$(id).textContent="";$(id).classList.remove("show")}
+function modal(id){document.querySelectorAll(".modal").forEach(x=>x.classList.remove("open"));$(id).classList.add("open")}
+function closeModal(){document.querySelectorAll(".modal").forEach(x=>x.classList.remove("open"))}
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>modal(b.dataset.open));
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal()}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+function requireDb(){if(!db){alert("A weboldal adatbázis-kapcsolata még nincs beállítva.");return false}return true}
+function safeMediaUrl(pathOrUrl){
+  if(!pathOrUrl)return"";
+  if(/^https:\/\//i.test(pathOrUrl))return pathOrUrl;
+  const clean=String(pathOrUrl).replace(/^\/+/,"");
+  if(!clean||clean.includes(".."))return"";
+  return db.storage.from("royale-media").getPublicUrl(clean).data.publicUrl;
+}
+function isSafeHttpUrl(val){
+  try{const u=new URL(val);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}
+}
+function money(n){return Number(n||0).toLocaleString("hu-HU")+" Ft"}
+function formatDateHu(iso){const d=new Date(iso);return Number.isNaN(d.getTime())?"":d.toLocaleString("hu-HU",{dateStyle:"long",timeStyle:"short"})}
+
+function updateAuthUI(){
+  const badge=$("userBadge");
+  const loggedIn=Boolean(user);
+  $("loginBtn").classList.toggle("hidden",loggedIn);
+  $("registerBtn").classList.toggle("hidden",loggedIn);
+  $("adminLoginBtn").classList.toggle("hidden",loggedIn);
+  $("headerLogoutBtn").classList.toggle("hidden",!loggedIn);
+  $("openAdminPanelBtn").classList.toggle("hidden",!isAdmin);
+  if(loggedIn){
+    const name=profile?.player_name||user.email||"Tag";
+    badge.textContent=isAdmin?`♛ Admin: ${name}`:`Belépve: ${name}`;
+    badge.classList.remove("hidden");
+  }else{
+    badge.textContent="";
+    badge.classList.add("hidden");
+  }
+}
+
+async function syncSession(){
+  if(!db)return;
+  const {data:{session}}=await db.auth.getSession();
+  user=session?.user||null;
+  profile=null;
+  isAdmin=false;
+  if(user){
+    const {data}=await db.from("profiles").select("id,player_name,role").eq("id",user.id).maybeSingle();
+    profile=data||null;
+    isAdmin=profile?.role==="admin";
+  }
+  updateAuthUI();
+}
+
+async function refreshPublic(){
+ if(!db)return;
+ const [{data:drinks},{data:events},{data:gallery},{data:settings}]=await Promise.all([
+ db.from("drinks").select("*").eq("active",true).order("sort_order").order("name"),
+ db.from("club_events").select("*").eq("active",true).order("event_at"),
+ db.from("gallery_images").select("*").order("created_at",{ascending:false}).limit(30),
+ db.from("site_settings").select("*")
+ ]);
+ const dbox=$("drinksList");dbox.innerHTML="";
+ if(!drinks?.length)dbox.innerHTML='<div class="empty">Az aktuális itallapot a klub vezetősége tölti fel.</div>';
+ (drinks||[]).forEach(d=>{
+   const card=document.createElement("article");card.className="drink-card";
+   const cat=document.createElement("div");cat.className="category";cat.textContent=d.category||"Ital";
+   const h3=document.createElement("h3");h3.textContent=d.name||"";
+   const p=document.createElement("p");p.textContent=d.description||"";
+   const priceBox=document.createElement("div");priceBox.className="drink-price";
+   if(d.sale_price!=null){
+     const oldEl=document.createElement("span");oldEl.className="old";oldEl.textContent=money(d.price);
+     const saleEl=document.createElement("span");saleEl.className="price";saleEl.textContent=money(d.sale_price);
+     priceBox.append(oldEl,saleEl);
+   }else{
+     const prEl=document.createElement("span");prEl.className="price";prEl.textContent=money(d.price);
+     priceBox.append(prEl);
+   }
+   card.append(cat,h3,p,priceBox);dbox.append(card);
+ });
+ const ebox=$("eventsList");ebox.innerHTML="";
+ if(!events?.length)ebox.innerHTML='<div class="empty">Jelenleg nincs meghirdetett esemény.</div>';
+ (events||[]).forEach(e=>{
+   const card=document.createElement("article");card.className="panel";
+   const h3=document.createElement("h3");h3.textContent=e.title||"";
+   const dtP=document.createElement("p");dtP.className="gold";dtP.textContent=formatDateHu(e.event_at);
+   const descP=document.createElement("p");descP.textContent=e.description||"";
+   card.append(h3,dtP,descP);ebox.append(card);
+ });
+ const gbox=$("galleryList");gbox.innerHTML="";
+ if(!gallery?.length)gbox.innerHTML='<div class="empty">A galéria jelenleg üres.</div>';
+ (gallery||[]).forEach(g=>{
+   const src=safeMediaUrl(g.storage_path);if(!src)return;
+   const im=document.createElement("img");im.src=src;im.alt=g.caption||"Royale Castle";im.loading="lazy";
+   im.onclick=()=>window.open(src,"_blank","noopener,noreferrer");
+   gbox.append(im);
+ });
+ const map=Object.fromEntries((settings||[]).map(x=>[x.key,x.value]));
+ if(map.hero_image_url&&isSafeHttpUrl(map.hero_image_url)){
+   $("home").querySelector(".hero").style.backgroundImage=`linear-gradient(90deg,#090807bd,#09080755 50%,#090807bd),url("${encodeURI(map.hero_image_url)}")`;
+ }
+ if(map.hero_title)document.querySelector("h1").textContent=map.hero_title;
+ if(map.hero_tagline)document.querySelector(".tagline").textContent=map.hero_tagline;
+ if(map.performers_text)$("performersList").querySelector("p").textContent=map.performers_text;
+ if(map.contact_text)document.querySelector("#contact .panel p").textContent=map.contact_text;
+}
+async function signIn(email,password){const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;user=data.user;await syncSession();return user}
+$("registerForm").onsubmit=async e=>{e.preventDefault();if(!requireDb())return;try{const name=$("regName").value.trim();if(!name)throw new Error("Add meg a játékosnevet.");const {data,error}=await db.auth.signUp({email:$("regEmail").value.trim(),password:$("regPassword").value,options:{data:{player_name:name}}});if(error)throw error;await syncSession();notice("registerNotice",data.session?"Sikeres regisztráció és belépés.":"Ellenőrizd az e-mail fiókodat a megerősítéshez.")}catch(err){notice("registerNotice",err.message,true)}};
+$("loginForm").onsubmit=async e=>{e.preventDefault();if(!requireDb())return;try{await signIn($("loginEmail").value.trim(),$("loginPassword").value);notice("loginNotice","Sikeres belépés.");setTimeout(()=>closeModal(),500)}catch(err){notice("loginNotice",err.message,true)}};
+$("adminLoginForm").onsubmit=async e=>{e.preventDefault();if(!requireDb())return;try{const u=await signIn($("adminEmail").value.trim(),$("adminPassword").value);const {data,error}=await db.from("profiles").select("role,player_name").eq("id",u.id).single();if(error||data?.role!=="admin"){isAdmin=false;updateAuthUI();throw new Error("Ez a fiók nem rendelkezik admin jogosultsággal.")}isAdmin=true;profile=data;updateAuthUI();closeModal();modal("adminPanel");await loadAdmin();notice("adminNotice","Admin belépés sikeres. Jogosultság ellenőrizve.")}catch(err){notice("adminLoginNotice",err.message,true)}};
+$("openAdminPanelBtn").onclick=async()=>{try{adminOnly();modal("adminPanel");await loadAdmin()}catch(err){alert(err.message)}};
+function adminOnly(){if(!isAdmin||!user)throw new Error("Nincs admin jogosultság.")}
+async function loadAdmin(){adminOnly();await Promise.all([loadAdminDrinks(),loadAdminEvents(),loadAdminGallery(),loadAdminTracks(),loadAdminMessages(false),loadContentSettings()])}
+function editDrink(d){$("drinkId").value=d.id;$("drinkName").value=d.name;$("drinkCategory").value=d.category;$("drinkPrice").value=d.price;$("drinkSale").value=d.sale_price??"";$("drinkDesc").value=d.description||"";document.querySelector('[data-tab="tabDrinks"]').click()}
+$("drinkReset").onclick=()=>{$("drinkForm").reset();$("drinkId").value=""};
+$("drinkForm").onsubmit=async e=>{e.preventDefault();try{adminOnly();const price=Number($("drinkPrice").value);const saleRaw=$("drinkSale").value;const sale=saleRaw===""?null:Number(saleRaw);if(!Number.isFinite(price)||price<0)throw new Error("Érvénytelen ár.");if(sale!==null&&(!Number.isFinite(sale)||sale<0))throw new Error("Érvénytelen kedvezményes ár.");const obj={name:$("drinkName").value.trim(),category:$("drinkCategory").value.trim(),price,sale_price:sale,description:$("drinkDesc").value.trim(),active:true};const id=$("drinkId").value;const q=id?db.from("drinks").update(obj).eq("id",id):db.from("drinks").insert(obj);const {error}=await q;if(error)throw error;$("drinkForm").reset();$("drinkId").value="";await loadAdminDrinks();await refreshPublic();notice("adminNotice","Ital és ár sikeresen mentve.")}catch(err){notice("adminNotice",err.message,true)}};
+async function loadAdminDrinks(){const {data,error}=await db.from("drinks").select("*").order("name");if(error)throw error;const box=$("adminDrinks");box.innerHTML="";(data||[]).forEach(d=>{const r=document.createElement("div");r.className="admin-row";const sp=document.createElement("span");sp.textContent=`${d.name} — ${money(d.price)}${d.sale_price!=null?" / "+money(d.sale_price):""}`;const acts=document.createElement("span");acts.className="actions";const ed=document.createElement("button");ed.className="btn";ed.textContent="Szerkesztés";const del=document.createElement("button");del.className="btn danger";del.textContent="Törlés";ed.onclick=()=>editDrink(d);del.onclick=async()=>{if(confirm("Törlöd ezt az italt?")){await db.from("drinks").delete().eq("id",d.id);await loadAdminDrinks();await refreshPublic()}};acts.append(ed,del);r.append(sp,acts);box.append(r)})}
+$("eventReset").onclick=()=>{$("eventForm").reset();$("eventId").value=""};
+$("eventForm").onsubmit=async e=>{e.preventDefault();try{adminOnly();const dtVal=new Date($("eventDate").value);if(Number.isNaN(dtVal.getTime()))throw new Error("Érvényes dátumot adj meg.");const obj={title:$("eventName").value.trim(),event_at:dtVal.toISOString(),description:$("eventDesc").value.trim(),active:true};const id=$("eventId").value;const q=id?db.from("club_events").update(obj).eq("id",id):db.from("club_events").insert(obj);const {error}=await q;if(error)throw error;$("eventForm").reset();$("eventId").value="";await loadAdminEvents();await refreshPublic();notice("adminNotice","Esemény elmentve.")}catch(err){notice("adminNotice",err.message,true)}};
+async function loadAdminEvents(){const {data,error}=await db.from("club_events").select("*").order("event_at");if(error)throw error;const box=$("adminEvents");box.innerHTML="";(data||[]).forEach(d=>{const r=document.createElement("div");r.className="admin-row";const sp=document.createElement("span");sp.textContent=`${d.title} — ${formatDateHu(d.event_at)}`;const acts=document.createElement("span");acts.className="actions";const ed=document.createElement("button");ed.className="btn";ed.textContent="Szerkesztés";const del=document.createElement("button");del.className="btn danger";del.textContent="Törlés";ed.onclick=()=>{$("eventId").value=d.id;$("eventName").value=d.title;$("eventDate").value=new Date(d.event_at).toISOString().slice(0,16);$("eventDesc").value=d.description||"";document.querySelector('[data-tab="tabEvents"]').click()};del.onclick=async()=>{if(confirm("Törlöd az eseményt?")){await db.from("club_events").delete().eq("id",d.id);await loadAdminEvents();await refreshPublic()}};acts.append(ed,del);r.append(sp,acts);box.append(r)})}
+async function loadContentSettings(){const {data,error}=await db.from("site_settings").select("*");if(error)throw error;const m=Object.fromEntries((data||[]).map(x=>[x.key,x.value]));$("contentTitle").value=m.hero_title||"ROYALE CASTLE";$("contentTagline").value=m.hero_tagline||"Ahol az éjszaka luxussá válik.";$("contentPerformers").value=m.performers_text||"Elegáns színpadi produkciók, táncos fellépők és prémium klubhangulat.";$("contentContact").value=m.contact_text||"";$("streamUrl").value=m.radio_stream_url||""}
+$("contentForm").onsubmit=async e=>{e.preventDefault();try{adminOnly();const values=[["hero_title",$("contentTitle").value.trim()||"ROYALE CASTLE"],["hero_tagline",$("contentTagline").value.trim()||"Ahol az éjszaka luxussá válik."],["performers_text",$("contentPerformers").value.trim()],["contact_text",$("contentContact").value.trim()]];for(const [key,value] of values){const {error}=await db.from("site_settings").upsert({key,value},{onConflict:"key"});if(error)throw error}await refreshPublic();notice("adminNotice","Az oldalszövegek mentve.")}catch(err){notice("adminNotice",err.message,true)}};
+function validateImage(file){
+  if(!file||!["image/jpeg","image/png"].includes(file.type))throw new Error("Csak JPG vagy PNG kép tölthető fel.");
+  if(file.size>MAX_IMAGE_BYTES)throw new Error("A kép mérete legfeljebb 10 MB lehet.");
+}
+async function uploadFile(file,path){const {error}=await db.storage.from("royale-media").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return safeMediaUrl(path)}
+$("heroUpload").onclick=async()=>{try{adminOnly();const f=$("heroFile").files[0];validateImage(f);const ext=f.type==="image/png"?".png":".jpg";const url=await uploadFile(f,"images/hero-"+crypto.randomUUID()+ext);const {error}=await db.from("site_settings").upsert({key:"hero_image_url",value:url},{onConflict:"key"});if(error)throw error;$("heroFile").value="";await refreshPublic();notice("adminNotice","A főoldali kép frissítve.")}catch(err){notice("adminNotice",err.message,true)}};
+$("galleryUpload").onclick=async()=>{try{adminOnly();const files=[...$("galleryFiles").files];if(!files.length)throw new Error("Válassz ki képeket.");for(const f of files){validateImage(f);const ext=f.type==="image/png"?".png":".jpg";const path="images/gallery-"+crypto.randomUUID()+ext;await uploadFile(f,path);const {error}=await db.from("gallery_images").insert({storage_path:path,caption:f.name.slice(0,120)});if(error)throw error}$("galleryFiles").value="";await loadAdminGallery();await refreshPublic();notice("adminNotice","A galériaképek feltöltve.")}catch(err){notice("adminNotice",err.message,true)}};
+async function loadAdminGallery(){const {data,error}=await db.from("gallery_images").select("*").order("created_at",{ascending:false});if(error)throw error;const box=$("adminGallery");box.innerHTML="";(data||[]).forEach(g=>{const r=document.createElement("div");r.className="admin-row";const sp=document.createElement("span");sp.textContent=g.caption||g.storage_path;const del=document.createElement("button");del.className="btn danger";del.textContent="Törlés";del.onclick=async()=>{if(confirm("Törlöd a képet?")){await db.storage.from("royale-media").remove([g.storage_path]);await db.from("gallery_images").delete().eq("id",g.id);await loadAdminGallery();await refreshPublic()}};r.append(sp,del);box.append(r)})}
+$("saveStream").onclick=async()=>{try{adminOnly();const value=$("streamUrl").value.trim();if(!value||!/^https:\/\//i.test(value)||!isSafeHttpUrl(value))throw new Error("Érvényes https:// stream URL szükséges.");const {error}=await db.from("site_settings").upsert({key:"radio_stream_url",value},{onConflict:"key"});if(error)throw error;notice("adminNotice","Stream cím mentve.")}catch(err){notice("adminNotice",err.message,true)}};
+$("mp3Upload").onclick=async()=>{try{adminOnly();const f=$("mp3File").files[0];if(!f||(!f.name.toLowerCase().endsWith(".mp3")&&f.type!=="audio/mpeg"))throw new Error("Válassz MP3 fájlt.");if(f.size>MAX_MP3_BYTES)throw new Error("Az MP3 fájl mérete legfeljebb 50 MB lehet.");const path="music/"+crypto.randomUUID()+".mp3";await uploadFile(f,path);const cleanTitle=f.name.replace(/\.mp3$/i,"").replace(/[^\p{L}\p{N}\s._-]/gu," ").trim().slice(0,120)||"Royal Track";const {error}=await db.from("radio_tracks").insert({title:cleanTitle,storage_path:path,sort_order:Date.now()});if(error)throw error;$("mp3File").value="";await loadAdminTracks();notice("adminNotice","MP3 feltöltve a közös rádiólistába.")}catch(err){notice("adminNotice",err.message,true)}};
+async function loadAdminTracks(){const {data,error}=await db.from("radio_tracks").select("*").order("sort_order");if(error)throw error;radioTracks=data||[];const box=$("adminTracks");box.innerHTML="";radioTracks.forEach(t=>{const r=document.createElement("div");r.className="admin-row";const sp=document.createElement("span");sp.textContent=t.title;const del=document.createElement("button");del.className="btn danger";del.textContent="Törlés";del.onclick=async()=>{if(confirm("Törlöd ezt a zenét?")){await db.storage.from("royale-media").remove([t.storage_path]);await db.from("radio_tracks").delete().eq("id",t.id);await loadAdminTracks()}};r.append(sp,del);box.append(r)})}
+async function radioCommand(status){adminOnly();let patch={id:1,status,updated_at:new Date().toISOString()};if(status==="playing"){const {data,error}=await db.from("radio_tracks").select("*").order("sort_order");if(error)throw error;const s=$("streamUrl").value.trim();let t=radioState?.track_id?data?.find(x=>x.id===radioState.track_id):data?.[0];if(!t&&data?.length)t=data[0];if(t){patch.media_type="mp3";patch.media_url=safeMediaUrl(t.storage_path);patch.track_title=t.title;patch.track_id=t.id}else if(/^https:\/\//i.test(s)&&isSafeHttpUrl(s)){patch.media_type="stream";patch.media_url=s;patch.track_title="Royal Castle Live";patch.track_id=null}else throw new Error("Tölts fel MP3-at vagy adj meg érvényes https:// stream URL-t.");patch.started_at=new Date().toISOString()}const {error}=await db.from("radio_control").upsert(patch,{onConflict:"id"});if(error)throw error;await getRadioState();notice("adminNotice",status==="playing"?"A rádió elindult minden hallgatónak.":status==="paused"?"A rádió szünetel.":"A rádió leállt.")}
+$("play").onclick=()=>radioCommand("playing").catch(e=>notice("adminNotice",e.message,true));$("pause").onclick=()=>radioCommand("paused").catch(e=>notice("adminNotice",e.message,true));$("stop").onclick=()=>radioCommand("stopped").catch(e=>notice("adminNotice",e.message,true));
+$("next").onclick=async()=>{try{adminOnly();const {data,error}=await db.from("radio_tracks").select("*").order("sort_order");if(error)throw error;if(!data?.length)throw new Error("Nincs MP3 a listában.");const i=data.findIndex(t=>t.id===radioState?.track_id),t=data[(i+1)%data.length];const {error:saveError}=await db.from("radio_control").upsert({id:1,status:"playing",media_type:"mp3",media_url:safeMediaUrl(t.storage_path),track_title:t.title,track_id:t.id,started_at:new Date().toISOString(),updated_at:new Date().toISOString()},{onConflict:"id"});if(saveError)throw saveError;await getRadioState();notice("adminNotice","Következő szám elindítva: "+t.title)}catch(e){notice("adminNotice",e.message,true)}};
+audio.addEventListener("ended",async()=>{
+  if(!isAdmin||!user||radioState?.status!=="playing"||radioState?.media_type!=="mp3")return;
+  try{
+    const {data}=await db.from("radio_tracks").select("*").order("sort_order");
+    if(!data?.length)return;
+    const i=data.findIndex(t=>t.id===radioState?.track_id),nextTrack=data[(i+1)%data.length];
+    await db.from("radio_control").upsert({id:1,status:"playing",media_type:"mp3",media_url:safeMediaUrl(nextTrack.storage_path),track_title:nextTrack.title,track_id:nextTrack.id,started_at:new Date().toISOString(),updated_at:new Date().toISOString()},{onConflict:"id"});
+    await getRadioState();
+  }catch{}
+});
+async function applyRadio(s){
+  radioState=s;const playing=s.status==="playing";
+  $("equalizer").classList.toggle("active",playing);
+  $("radioTrack").textContent=s.track_title?"Most szól: "+s.track_title:"Nincs kiválasztott zene.";
+  if(s.status!=="playing"){if(!audio.paused)audio.pause();$("radioStatus").textContent=s.status==="paused"?"Az adás szünetel.":"Várakozás az admin indítására.";return}
+  if(!s.media_url||!isSafeHttpUrl(s.media_url)){$("radioStatus").textContent="Érvénytelen adásforrás.";return}
+  const key=(s.media_type||"")+"|"+s.media_url;
+  if(key!==lastAudioKey){lastAudioKey=key;audio.src=s.media_url;audio.load()}
+  if(!soundAllowed){$("radioStatus").textContent="Az admin elindította az adást. Kattints a 'Hang engedélyezése' gombra a hallgatáshoz.";return}
+  try{
+    if(s.media_type==="mp3"&&s.started_at){
+      const elapsed=Math.max(0,(Date.now()-new Date(s.started_at).getTime())/1000);
+      if(Number.isFinite(audio.duration)&&Math.abs(audio.currentTime-elapsed)>4)audio.currentTime=Math.min(elapsed,Math.max(0,audio.duration-1));
+    }
+    await audio.play();
+    $("radioStatus").textContent="ÉLŐ ADÁSBAN — minden hallgató szinkronban van.";
+  }catch{$("radioStatus").textContent="A böngésző blokkolta az automatikus hangot. Nyomd meg a 'Hang engedélyezése' gombot."}
+}
+async function getRadioState(){if(!db)return;const {data,error}=await db.from("radio_control").select("*").eq("id",1).maybeSingle();if(!error&&data)await applyRadio(data)}
+$("enableSound").onclick=async()=>{soundAllowed=true;audio.volume=Number($("volume").value);if(radioState?.status==="playing")await applyRadio(radioState);else $("radioStatus").textContent="Hang engedélyezve. Várakozás az adminra…";$("enableSound").textContent="♫ Hang engedélyezve"};
+$("volume").oninput=e=>audio.volume=Number(e.target.value);
+audio.addEventListener("error",()=>$("radioStatus").textContent="A stream vagy MP3 jelenleg nem érhető el.");
+
+async function loadAdminMessages(markSeen=false){
+ adminOnly();
+ const {data,error}=await db.from("club_messages").select("*").order("created_at",{ascending:false}).limit(100);if(error)throw error;
+ const rows=data||[], unseen=rows.filter(m=>!m.admin_seen).length;
+ $("adminCrown").style.display=unseen?"inline-flex":"none";$("adminCrownCount").textContent=unseen;$("messageTabCount").textContent=unseen?`♛ ${unseen} új`:"";
+ const box=$("adminMessages");box.innerHTML="";
+ if(!rows.length){box.innerHTML='<div class="empty">Még nem érkezett üzenet.</div>';return}
+ const ids=rows.map(m=>m.id);
+ const {data:replies,error:re}=await db.from("club_message_replies").select("*").in("message_id",ids).order("created_at",{ascending:true});if(re)throw re;
+ const repliesByMsg=new Map();
+ (replies||[]).forEach(r=>{if(!repliesByMsg.has(r.message_id))repliesByMsg.set(r.message_id,[]);repliesByMsg.get(r.message_id).push(r)});
+ for(const m of rows){
+  const card=document.createElement("div");card.className="admin-card";
+  const head=document.createElement("div");head.className="admin-row";
+  const label=document.createElement("strong");label.textContent=`${m.topic} · ${formatDateHu(m.created_at)}`;
+  const msgReplies=repliesByMsg.get(m.id)||[];
+  const status=document.createElement("span");status.className="gold";status.textContent=!m.admin_seen?"♛ ÚJ ÜZENET":msgReplies.length?"✓ Megválaszolva":"Válaszra vár";
+  head.append(label,status);card.append(head);
+  const body=document.createElement("p");body.className="small";body.textContent=m.body;card.append(body);
+  const thread=document.createElement("div");thread.className="small";
+  if(!msgReplies.length){thread.textContent="Még nincs válasz erre az üzenetre."}
+  else{msgReplies.forEach(r=>{const line=document.createElement("div");line.style.cssText="border-left:2px solid #b48a4e;padding:8px 12px;margin:8px 0;background:#0b0907";const who=document.createElement("b");who.className="gold";who.textContent="Admin válasza · "+formatDateHu(r.created_at);const msg=document.createElement("div");msg.textContent=r.body;line.append(who,msg);thread.append(line)})}
+  card.append(thread);
+  const form=document.createElement("form");form.className="field";
+  const area=document.createElement("textarea");area.placeholder="Írd ide a választ…";area.required=true;area.maxLength=3000;
+  const send=document.createElement("button");send.className="btn primary";send.textContent="Válasz küldése";form.append(area,send);card.append(form);
+  form.onsubmit=async ev=>{ev.preventDefault();try{adminOnly();const txt=area.value.trim();if(!txt)return;const {error}=await db.from("club_message_replies").insert({message_id:m.id,admin_id:user.id,body:txt});if(error)throw error;area.value="";await loadAdminMessages();notice("adminNotice","Válasz elküldve a játékosnak.")}catch(err){notice("adminNotice",err.message,true)}};
+  box.append(card);
+ }
+ if(markSeen && ids.length){const {error:seenError}=await db.from("club_messages").update({admin_seen:true}).in("id",ids).eq("admin_seen",false);if(seenError)throw seenError;$("adminCrown").style.display="none";$("messageTabCount").textContent=""}
+}
+
+async function loadPlayerMessages(){
+ const {data:{user:u}}=await db.auth.getUser();if(!u){alert("Az üzeneteid megtekintéséhez jelentkezz be játékosként.");return}
+ const {data:msgs,error}=await db.from("club_messages").select("*").eq("user_id",u.id).order("created_at",{ascending:false});if(error)throw error;
+ const box=$("playerMessages");box.innerHTML="";
+ if(!msgs?.length){box.innerHTML='<div class="empty">Még nem küldtél üzenetet a vezetőségnek.</div>';return}
+ const msgIds=msgs.map(m=>m.id);
+ const {data:replies,error:rerr}=await db.from("club_message_replies").select("*").in("message_id",msgIds).order("created_at",{ascending:true});if(rerr)throw rerr;
+ const repliesByMsg=new Map();
+ (replies||[]).forEach(r=>{if(!repliesByMsg.has(r.message_id))repliesByMsg.set(r.message_id,[]);repliesByMsg.get(r.message_id).push(r)});
+ for(const m of msgs){
+   const card=document.createElement("div");card.className="admin-card";
+   const title=document.createElement("h3");title.textContent=`${m.topic} · ${formatDateHu(m.created_at)}`;
+   const body=document.createElement("p");body.className="small";body.textContent="Te írtad: "+m.body;
+   card.append(title,body);
+   const list=repliesByMsg.get(m.id)||[];
+   if(!list.length){const waiting=document.createElement("p");waiting.className="small";waiting.textContent="A vezetőség még nem válaszolt.";card.append(waiting)}
+   else{list.forEach(r=>{const reply=document.createElement("div");reply.style.cssText="border-left:2px solid #b48a4e;padding:10px 12px;margin:10px 0;background:#0b0907";const label=document.createElement("b");label.className="gold";label.textContent="♛ Royale Castle válasza · "+formatDateHu(r.created_at);const textNode=document.createElement("div");textNode.textContent=r.body;reply.append(label,textNode);card.append(reply)})}
+   box.append(card);
+ }
+}
+$("myMessagesBtn").onclick=async()=>{try{if(!requireDb())return;await syncSession();if(!user){alert("Az üzeneteid megtekintéséhez előbb jelentkezz be.");modal("login");return}await loadPlayerMessages();modal("playerInbox")}catch(err){alert(err.message)}};
+
+$("messageForm").onsubmit=async e=>{e.preventDefault();if(!requireDb())return;try{await syncSession();if(!user)throw new Error("Üzenetküldéshez előbb jelentkezz be.");const txt=$("msgBody").value.trim();if(!txt)throw new Error("Írj üzenetet.");const {error}=await db.from("club_messages").insert({user_id:user.id,topic:$("msgTopic").value,body:txt});if(error)throw error;notice("messageNotice","Üzeneted elküldve.");e.target.reset()}catch(err){notice("messageNotice",err.message,true)}};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=async()=>{try{adminOnly();document.querySelectorAll(".admin-pane").forEach(p=>p.classList.remove("active"));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("primary"));$(b.dataset.tab).classList.add("active");b.classList.add("primary");if(b.dataset.tab==="tabMessages")await loadAdminMessages(true)}catch(err){notice("adminNotice",err.message,true)}});
+
+async function doLogout(){if(db)await db.auth.signOut();user=null;profile=null;isAdmin=false;updateAuthUI();closeModal()}
+$("logout").onclick=doLogout;
+$("headerLogoutBtn").onclick=doLogout;
+
+if(db){
+  db.auth.onAuthStateChange(async()=>{await syncSession()});
+  syncSession();
+  setInterval(async()=>{if(isAdmin&&user){const {count}=await db.from("club_messages").select("*",{count:"exact",head:true}).eq("admin_seen",false);const n=count||0;$("adminCrown").style.display=n?"inline-flex":"none";$("adminCrownCount").textContent=n;$("messageTabCount").textContent=n?`♛ ${n} új`:""}},15000);
+  db.channel("royale-radio").on("postgres_changes",{event:"*",schema:"public",table:"radio_control",filter:"id=eq.1"},p=>{if(p.new)applyRadio(p.new)}).subscribe();
+  getRadioState();refreshPublic();setInterval(getRadioState,5000);
+}else{$("radioStatus").textContent="A rádió és az adminfunkciók aktiválásához Supabase-beállítás szükséges.";$("drinksList").innerHTML='<div class="empty">A weboldal adatbázis-kapcsolata még nincs beállítva.</div>'}
+</script></body></html>
